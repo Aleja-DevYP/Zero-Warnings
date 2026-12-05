@@ -1,19 +1,20 @@
 # 🚀 Zero Warnings
-## UNIVERSIDAD NACIONAL EXPERIMENTAL DE GUAYANA (UNEG)
-### VICERRECTORADO ACADÉMICO - COORDINACIÓN DE INGENIERÍA EN INFORMÁTICA
-**Asignatura:** Lenguajes y Compiladores  
-**Docente:** Msc. Félix Márquez  
-**Periodo Lectivo:** 2026-II  
 
-> **Eslogan:** *"0 errores, 0 advertencias, 100% de fe."*  
-> **Líder del Grupo:** Carlos Alejandro Zorrilla Figuera  
+Validador formal de **Diagramas T** en Python, con las reglas de ejecución, la cascada de compiladores y la interpretación del programa resultante. Trabajo final de **Lenguajes y Compiladores** (UNEG, 2026-II).
+
+> *"0 errores, 0 advertencias, 100% de fe."*
 
 ---
 
-## 👥 Integrantes del Equipo
-* **Carlos Alejandro Zorrilla Figuera** — C.I. V-28.783.889 **(Líder)**
-* **Eldry Esaú Valderrey González** — C.I. V-31.113.039
-* **Giovanni D'Stefano Rinaldi Pastrán** — C.I. V-28.694.021
+## 👥 Equipo
+
+- **Carlos Alejandro Zorrilla Figuera** — líder del grupo, implementación del validador
+- Eldry Esaú Valderrey González
+- Giovanni D'Stefano Rinaldi Pastrán
+
+## 🙋 Mi rol
+
+**Líder de equipo y validador.** Implementé `validador_diagramas_t.py`: las cuatro reglas de acoplamiento, la cascada de compiladores, la pila de intérpretes y los cinco casos de prueba deterministas. También coordiné los entregables y la defensa del grupo.
 
 ---
 
