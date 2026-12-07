@@ -25,3 +25,8 @@ Validador formal de **Diagramas T** en Python, con las reglas de ejecución, la 
   * `Informe_Tema1_ZeroWarnings_final.pdf` — Informe de investigación grupal (normas APA).
   * `validador_diagramas_t.py` — Código fuente del Reto Evaluado (Sección 7.6).
   * `enlace_video_drive.txt` — Enlace al video de defensa integrado del grupo en Google Drive.
+* **`TEMA 2/`** — Entregables del Tema 2 (*Los lenguajes de programación*):
+  * `Informe_Actividad_II_ZeroWarnings.pdf` — Informe de la Actividad II: estudio morfológico, sintáctico y benchmarking.
+  * `src/` — Código fuente del mismo algoritmo de carga intensiva en R, Python, Rust, Mojo y JavaScript.
+  * `scripts/bench.py` — Arnés de medición de tiempo y memoria pico (resultados reproducibles).
+  * `docs/` — Análisis léxico, gramáticas EBNF y discusión técnica.
