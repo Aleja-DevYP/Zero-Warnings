@@ -27,6 +27,7 @@ Validador formal de **Diagramas T** en Python, con las reglas de ejecución, la 
   * `enlace_video_drive.txt` — Enlace al video de defensa integrado del grupo en Google Drive.
 * **`TEMA 2/`** — Entregables del Tema 2 (*Los lenguajes de programación*):
   * `Informe_Actividad_II_ZeroWarnings.pdf` — Informe de la Actividad II: estudio morfológico, sintáctico y benchmarking.
+  * `Presentacion_Defensa_Actividad_II.pdf` — Diapositivas de la defensa oral de la Actividad II.
   * `src/` — Código fuente del mismo algoritmo de carga intensiva en R, Python, Rust, Mojo y JavaScript.
   * `scripts/bench.py` — Arnés de medición de tiempo y memoria pico (resultados reproducibles).
   * `docs/` — Análisis léxico, gramáticas EBNF y discusión técnica.

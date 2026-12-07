@@ -35,7 +35,8 @@ TEMA 2/
 │   ├── entorno.md                 hardware y sistema operativo del ensayo
 │   ├── resultados.csv             mediciones crudas
 │   └── resultados.md              tabla comparativa formal
-└── Informe_Actividad_II_ZeroWarnings.pdf
+├── Informe_Actividad_II_ZeroWarnings.pdf
+└── Presentacion_Defensa_Actividad_II.pdf   diapositivas de la defensa oral
 ```
 
 ## Actividad II — Estudio morfológico, sintáctico y benchmarking
@@ -55,3 +56,6 @@ distintas: **R, Python, Rust y Mojo**. Para cada uno se documenta:
 
 > La tabla de tiempos, el entorno de pruebas y la discusión técnica están en
 > `resultados/` y `docs/`, y consolidados en el informe PDF de esta carpeta.
+>
+> La exposición oral de esta actividad se apoya en
+> `Presentacion_Defensa_Actividad_II.pdf` (ocho diapositivas, 16:9).
