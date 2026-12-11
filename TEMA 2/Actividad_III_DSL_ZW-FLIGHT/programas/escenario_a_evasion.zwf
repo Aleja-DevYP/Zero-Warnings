@@ -1,0 +1,47 @@
+# ============================================================
+# ZW-FLIGHT - Escenario Operativo A
+# Evasion dinamica de obstaculos y gestion critica de bateria
+# Mision: patrulla de inspeccion lineal con ascenso compensatorio
+# ============================================================
+
+constante decimal UMBRAL_OBSTACULO = 3.5m;
+constante decimal UMBRAL_BATERIA = 18%;
+constante decimal ALTITUD_CRUCERO = 12.0m;
+constante decimal PASO_RUTA = 10.0m;
+constante entero MAXIMO_CICLOS = 24;
+
+entero ciclos = 0;
+entero evasiones = 0;
+
+registrar("ZW-FLIGHT A: patrulla de inspeccion iniciada");
+
+si no armar_motores() entonces
+    registrar("Fallo al armar motores: se cancela la mision");
+    terminar_mision;
+fin_si
+
+despegar(ALTITUD_CRUCERO);
+
+mientras ciclos < MAXIMO_CICLOS hacer
+    ciclos = ciclos + 1;
+    decimal bateria = leer_bateria();
+    decimal obstaculo = distancia_obstaculo();
+    decimal altitud = leer_altitud();
+
+    si bateria < UMBRAL_BATERIA entonces
+        registrar("Bateria critica: se aborta la ruta y se activa RTL");
+        activar_retorno_base();
+        salir;
+    sino_si obstaculo < UMBRAL_OBSTACULO entonces
+        evasiones = evasiones + 1;
+        registrar("Obstaculo en el corredor: ascenso compensatorio");
+        waypoint actual = leer_posicion();
+        mover_a(actual.x, actual.y, altitud + 6.0m);
+    sino
+        waypoint actual = leer_posicion();
+        mover_a(actual.x + PASO_RUTA, actual.y, actual.z);
+    fin_si
+fin_mientras
+
+aterrizar_seguro();
+terminar_mision;

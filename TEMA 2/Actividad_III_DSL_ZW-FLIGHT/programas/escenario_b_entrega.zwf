@@ -1,0 +1,70 @@
+# ============================================================
+# ZW-FLIGHT - Escenario Operativo B
+# Mision de entrega con evaluacion de condiciones y plan alterno
+# ============================================================
+
+constante decimal ALTITUD_OBJETIVO = 15.0m;
+constante decimal ALTITUD_ESPERA = 20.0m;
+constante decimal BATERIA_MINIMA = 35%;
+constante decimal RESERVA_RETORNO = 45%;
+constante decimal DESPEJE_MINIMO = 2.0m;
+constante entero MAXIMO_INTENTOS = 3;
+
+waypoint destino = waypoint(120.0, 45.0, 15.0);
+waypoint punto_espera = waypoint(60.0, 20.0, 20.0);
+
+entero intentos = 0;
+booleano entregado = falso;
+
+registrar("ZW-FLIGHT B: mision de entrega en entorno variable");
+
+si leer_bateria() < BATERIA_MINIMA entonces
+    registrar("Bateria insuficiente para iniciar: mision cancelada");
+    terminar_mision;
+fin_si
+
+si distancia_obstaculo() < DESPEJE_MINIMO entonces
+    registrar("Zona de despegue bloqueada: mision cancelada");
+    terminar_mision;
+fin_si
+
+si no armar_motores() entonces
+    registrar("Fallo al armar motores: mision cancelada");
+    terminar_mision;
+fin_si
+
+despegar(ALTITUD_OBJETIVO);
+
+mientras entregado == falso && intentos < MAXIMO_INTENTOS hacer
+    intentos = intentos + 1;
+    mover_a(destino.x, destino.y, destino.z);
+
+    si distancia_obstaculo() >= DESPEJE_MINIMO && leer_velocidad() < 1.0m/s entonces
+        si liberar_carga() entonces
+            registrar("Carga liberada en el punto objetivo");
+            entregado = verdadero;
+        fin_si
+    sino
+        registrar("Condicion adversa: se repliega al punto de espera");
+        mover_a(punto_espera.x, punto_espera.y, ALTITUD_ESPERA);
+
+        si leer_bateria() < BATERIA_MINIMA entonces
+            registrar("Reserva energetica agotada: aterrizaje en zona segura");
+            aterrizar_seguro();
+            terminar_mision;
+        fin_si
+    fin_si
+fin_mientras
+
+si entregado == falso entonces
+    registrar("Entrega no concretada: se activa RTL");
+    activar_retorno_base();
+sino_si leer_bateria() < RESERVA_RETORNO entonces
+    registrar("Entrega completada con reserva baja: se activa RTL");
+    activar_retorno_base();
+sino
+    registrar("Entrega completada: regreso programado");
+fin_si
+
+aterrizar_seguro();
+terminar_mision;

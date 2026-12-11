@@ -1,0 +1,69 @@
+# ZW-FLIGHT: gramatica libre de contexto (EBNF)
+# La notacion usa [ ] para lo opcional, { } para la repeticion y | para la alternativa.
+# Los terminales en mayusculas son clases lexicas; los literales van entre comillas.
+
+programa        = { sentencia } EOF ;
+
+sentencia       = declaracion
+                | asignacion
+                | llamada ";"
+                | condicional
+                | bucle_mientras
+                | bucle_repetir
+                | salida
+                | cierre ;
+
+declaracion     = [ "constante" ] tipo ID [ "=" expresion ] ";" ;
+tipo            = "entero" | "decimal" | "booleano" | "cadena" | "waypoint" ;
+
+asignacion      = destino "=" expresion ";" ;
+destino         = ID { "." ID } ;
+
+llamada         = nombre_llamada "(" [ argumentos ] ")" ;
+nombre_llamada  = ID | primitiva ;
+primitiva       = "armar_motores" | "despegar" | "aterrizar_seguro" | "mover_a"
+                | "leer_altitud" | "leer_bateria" | "distancia_obstaculo"
+                | "activar_retorno_base" | "liberar_carga" | "registrar"
+                | "leer_posicion" | "leer_velocidad" | "leer_voltaje"
+                | "leer_temperatura" ;
+argumentos      = expresion { "," expresion } ;
+
+condicional     = "si" expresion "entonces" { sentencia }
+                  { "sino_si" expresion "entonces" { sentencia } }
+                  [ "sino" { sentencia } ]
+                  "fin_si" ;
+
+bucle_mientras  = "mientras" expresion "hacer" { sentencia } "fin_mientras" ;
+bucle_repetir   = "repetir" { sentencia } "hasta" expresion ";" ;
+
+salida          = "salir" ";" ;
+cierre          = "terminar_mision" ";" ;
+
+expresion       = disyuncion ;
+disyuncion      = conjuncion { "||" conjuncion } ;
+conjuncion      = negacion { "&&" negacion } ;
+negacion        = [ "no" ] comparacion ;
+comparacion     = aritmetica [ op_rel aritmetica ] ;
+op_rel          = "==" | "!=" | "<" | "<=" | ">" | ">=" ;
+aritmetica      = termino { ( "+" | "-" ) termino } ;
+termino         = factor { ( "*" | "/" ) factor } ;
+
+factor          = literal
+                | waypoint_lit
+                | "(" expresion ")"
+                | acceso
+                | llamada ;
+
+literal         = ENTERO | DECIMAL | MAGNITUD | CADENA | "verdadero" | "falso" ;
+waypoint_lit    = "waypoint" "(" expresion "," expresion "," expresion ")" ;
+acceso          = primario { "." ID } ;
+primario        = ID | llamada ;
+# --- clases lexicas ---
+# ID       = ( letra | "_" ) { letra | digito | "_" }          maximo 32 caracteres
+# letra    = "A".."Z" | "a".."z"                              solo ASCII
+# ENTERO   = "0" | digito1..9 { digito }
+# DECIMAL  = digito { digito } "." digito { digito }
+# MAGNITUD = ( ENTERO | DECIMAL ) unidad                       sin espacio intermedio
+# unidad   = "m/s" | "m" | "%" | "V" | "C" | "s"
+# CADENA   = '"' { caracter | escape } '"'                     escape = \" \\ \n \t
+# comentario = "#" { caracter } fin_de_linea
