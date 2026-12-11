@@ -1,5 +1,0 @@
-lenguaje,paradigma,mecanismo,ms_iter_medio,ms_iter_min,pared_medio_s,memoria_mb,checksum,corridas,factor
-Python,"Multiparadigma (imperativo, OO, funcional)",Interpretado / bytecode CPython 3.12 (VM),642.6946666666666,630.861,1.995507433321715,15.4921875,11108244.875000,3,393.32598939208486
-R,Funcional / vectorizado (imperativo al usar bucles),Interpretado / bytecode GNU R (VM),1055.0,965.0,3.791940633333676,5.24609375,11108244.875000,3,645.6548347613219
-Rust,"Multiparadigma (imperativo, funcional)","Compilacion nativa (LLVM, opt-level=3)",1.634,1.436,3.334072500001639,4.390625,11108244.875000,3,1.0
-JavaScript (Node.js),"Multiparadigma (imperativo, funcional, prototipico)","JIT (V8, Ignition + Sparkplug/TurboFan)",19.191666666666666,17.567,1.1076214666633557,56.44140625,11108244.875000,3,11.745206038351693

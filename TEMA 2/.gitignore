@@ -1,7 +1,0 @@
-# Artefactos de compilacion del benchmarking (se regeneran con scripts/run_all.ps1)
-*.exe
-*.o
-*.pdb
-
-# Salidas temporales de las corridas
-resultados/*.log
