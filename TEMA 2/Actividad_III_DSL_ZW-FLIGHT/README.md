@@ -14,7 +14,7 @@ altitud cero y motores desarmados.
 
 | Ruta | Qué es |
 |---|---|
-| `Actividad_III_DSL_ZW-FLIGHT.pdf` | Documento formal: problema, decisiones de diseño, léxico, EBNF, semántica, escenarios A y B con trazas reales, implementación y conclusiones. |
+| `../Informe_Tema2_Unificado/Informe_Tema2_Unificado.pdf` | Documento formal unificado del Tema 2; el capítulo 4 contiene la especificación completa de ZW-FLIGHT con trazas reales. |
 | `Presentacion_Defensa_Actividad_III.pdf` | Diapositivas de la defensa (16:9, 9 diapositivas). |
 | `docs/especificacion_ZW-FLIGHT.md` | Fuente en Markdown del documento formal. |
 | `docs/gramatica_ZW-FLIGHT.ebnf` | Gramática EBNF completa y clases léxicas. |
