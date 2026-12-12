@@ -1,0 +1,26 @@
+TEMA 2 - ENLACE AL VIDEO DE DEFENSA INTEGRADO
+========================================================================================
+
+GRUPO: Zero Warnings
+LÍDER: Carlos Alejandro Zorrilla Figuera (C.I. V-28.783.889)
+INTEGRANTES:
+- Carlos Zorrilla (C.I. V-28.783.889)
+- Eldry Valderrey (C.I. V-31.113.039)
+- Giovanni Rinaldi (C.I. V-28.694.021)
+ESLOGAN: "0 errores, 0 advertencias, 100% de fe."
+
+TEMA 2: Los lenguajes de programación — Actividad I (matriz descriptiva de paradigmas),
+Actividad II (morfología, sintaxis y benchmarking de R, Python, Rust y Mojo) y
+Actividad III (DSL ZW-FLIGHT para misiones de vuelo de drones).
+
+CONTENIDO DEL VIDEO
+- 00:00  Actividad I  — Paradigmas de programación (Giovanni Rinaldi)
+- 05:26  Actividad II — Estudio morfológico, sintáctico y benchmarking (Eldry Valderrey)
+- 16:45  Actividad III — ZW-FLIGHT: un lenguaje para misiones de vuelo (Carlos Zorrilla)
+
+Duración total: 27:04. Formato 1920x1080, 30 fps, H.264 + AAC.
+El informe unificado de las tres actividades está en
+TEMA 2/Informe_Tema2_Unificado/Informe_Tema2_Unificado.pdf
+
+ENLACE DE GOOGLE DRIVE (Permisos en "Cualquier persona con el enlace puede ver"):
+https://drive.google.com/file/d/1pw4NGjo7LwS58NSxxyQmM0X14ncuGGXH/view?usp=sharing
